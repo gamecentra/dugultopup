@@ -1,1 +1,1052 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <meta name="theme-color" content="#071426">
+    <meta name="description" content="DUGUL STORE - Top Up Game dan Entertainment Murah, Aman dan Cepat.">
+
+    <title>DUGUL STORE - Top Up Game</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="icon" href="assets/logo/logo.jpg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div id="app">
+
+    <!-- LOADING SCREEN -->
+    <div id="loadingScreen" class="loading-screen">
+        <img src="assets/logo/logo.jpg" alt="DUGUL STORE">
+        <div class="loading-spinner"></div>
+        <p>Memuat DUGUL STORE...</p>
+    </div>
+
+    <!-- HEADER -->
+    <header class="main-header">
+
+        <div class="header-container">
+
+            <div class="brand" onclick="showPage('home')">
+
+                <img
+                    src="assets/logo/logo.jpg"
+                    alt="Logo DUGUL STORE"
+                    class="brand-logo"
+                >
+
+                <div class="brand-info">
+                    <h1>DUGUL STORE</h1>
+                    <span>TOP UP GAME & ENTERTAINMENT</span>
+                </div>
+
+            </div>
+
+            <div class="header-actions">
+
+                <button
+                    class="header-icon"
+                    id="languageButton"
+                    aria-label="Bahasa"
+                >
+                    🇮🇩
+                </button>
+
+                <button
+                    class="header-icon menu-button"
+                    onclick="toggleHeaderMenu()"
+                    aria-label="Menu"
+                >
+                    ☰
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- HEADER DROPDOWN -->
+        <div id="headerDropdown" class="header-dropdown">
+
+            <button onclick="showPage('history')">
+                <span>📋</span>
+                Riwayat Transaksi
+            </button>
+
+            <button onclick="showPage('account')">
+                <span>👤</span>
+                Akun Saya
+            </button>
+
+            <button onclick="showPage('help')">
+                <span>🎧</span>
+                Pusat Bantuan
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- NOTIFICATION -->
+    <div class="notification-bar">
+
+        <span class="notification-icon">📢</span>
+
+        <div class="notification-track">
+            <div class="notification-text" id="notificationText">
+                ADMIN : Jangan lupa war diskon 5 perak ya
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- MAIN CONTENT -->
+    <main id="mainContent">
+
+
+        <!-- ================= HOME PAGE ================= -->
+
+        <section id="homePage" class="page active">
+
+            <!-- BANNER SLIDER -->
+            <div class="banner-section">
+
+                <div class="banner-slider" id="bannerSlider">
+
+                    <div class="banner-track" id="bannerTrack">
+
+                        <div class="banner-item">
+                            <img src="assets/banner/banner1.jpg" alt="Banner 1">
+                        </div>
+
+                        <div class="banner-item">
+                            <img src="assets/banner/banner2.jpg" alt="Banner 2">
+                        </div>
+
+                        <div class="banner-item">
+                            <img src="assets/banner/banner3.jpg" alt="Banner 3">
+                        </div>
+
+                        <div class="banner-item">
+                            <img src="assets/banner/banner4.jpg" alt="Banner 4">
+                        </div>
+
+                        <div class="banner-item">
+                            <img src="assets/banner/banner5.jpg" alt="Banner 5">
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="banner-indicators" id="bannerIndicators"></div>
+
+            </div>
+
+
+            <!-- WELCOME -->
+            <section class="welcome-section">
+
+                <div class="welcome-content">
+
+                    <div>
+                        <span class="welcome-label">
+                            SELAMAT DATANG DI
+                        </span>
+
+                        <h2>DUGUL STORE</h2>
+
+                        <p>
+                            Top up game favoritmu dengan mudah,
+                            cepat dan harga bersahabat.
+                        </p>
+                    </div>
+
+                    <div class="welcome-icon">
+                        🎮
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- SEARCH -->
+            <section class="search-section">
+
+                <div class="search-box">
+
+                    <span>🔍</span>
+
+                    <input
+                        type="search"
+                        id="gameSearch"
+                        placeholder="Cari game atau produk..."
+                        autocomplete="off"
+                    >
+
+                    <button
+                        type="button"
+                        onclick="clearSearch()"
+                        id="clearSearchButton"
+                    >
+                        ✕
+                    </button>
+
+                </div>
+
+                <div id="searchResults" class="search-results"></div>
+
+            </section>
+
+
+            <!-- CATEGORY -->
+            <section class="category-section">
+
+                <div class="section-heading">
+
+                    <div>
+                        <span class="section-subtitle">PILIH KATEGORI</span>
+                        <h2>Kategori Produk</h2>
+                    </div>
+
+                </div>
+
+                <div class="category-grid">
+
+                    <button
+                        class="category-card active"
+                        onclick="openCategory('Game')"
+                    >
+                        <span class="category-icon">🎮</span>
+                        <span>Game</span>
+                    </button>
+
+                    <button
+                        class="category-card"
+                        onclick="openCategory('Game PC')"
+                    >
+                        <span class="category-icon">🖥️</span>
+                        <span>Game PC</span>
+                    </button>
+
+                    <button
+                        class="category-card"
+                        onclick="openCategory('Entertainment')"
+                    >
+                        <span class="category-icon">🎬</span>
+                        <span>Entertainment</span>
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- POPULAR GAMES -->
+            <section class="popular-section">
+
+                <div class="section-heading">
+
+                    <div>
+                        <span class="section-subtitle">PRODUK PILIHAN</span>
+                        <h2>Game Populer</h2>
+                    </div>
+
+                    <button
+                        class="text-button"
+                        onclick="openCategory('Game')"
+                    >
+                        Lihat Semua
+                    </button>
+
+                </div>
+
+                <div
+                    class="product-grid"
+                    id="popularGameGrid"
+                >
+                    <!-- Diisi otomatis oleh script.js -->
+                </div>
+
+            </section>
+
+
+            <!-- PROMOTION -->
+            <section class="promotion-section">
+
+                <div class="promotion-card">
+
+                    <div class="promotion-info">
+
+                        <span>PROMO SPESIAL</span>
+
+                        <h2>Diskon Top Up!</h2>
+
+                        <p>
+                            Gunakan kode diskon saat melakukan
+                            pemesanan.
+                        </p>
+
+                        <button onclick="showPage('catalog')">
+                            Belanja Sekarang
+                        </button>
+
+                    </div>
+
+                    <div class="promotion-icon">
+                        🎁
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ENTERTAINMENT -->
+            <section class="entertainment-section">
+
+                <div class="section-heading">
+
+                    <div>
+                        <span class="section-subtitle">HIBURAN DIGITAL</span>
+                        <h2>Entertainment</h2>
+                    </div>
+
+                    <button
+                        class="text-button"
+                        onclick="openCategory('Entertainment')"
+                    >
+                        Lihat Semua
+                    </button>
+
+                </div>
+
+                <div
+                    class="product-grid"
+                    id="entertainmentGrid"
+                >
+                    <!-- Diisi otomatis oleh script.js -->
+                </div>
+
+            </section>
+
+        </section>
+
+
+        <!-- ================= CATALOG PAGE ================= -->
+
+        <section id="catalogPage" class="page">
+
+            <div class="page-heading">
+
+                <button class="back-button" onclick="showPage('home')">
+                    ←
+                </button>
+
+                <div>
+                    <span class="section-subtitle">DUGUL STORE</span>
+                    <h2 id="catalogTitle">Katalog Produk</h2>
+                </div>
+
+            </div>
+
+            <div class="catalog-category-tabs" id="catalogCategoryTabs">
+                <!-- Tab kategori otomatis -->
+            </div>
+
+            <div class="catalog-search">
+
+                <input
+                    type="search"
+                    id="catalogSearch"
+                    placeholder="Cari produk..."
+                >
+
+            </div>
+
+            <div
+                class="product-grid catalog-grid"
+                id="catalogGrid"
+            >
+                <!-- Katalog otomatis dari data.js -->
+            </div>
+
+            <div id="catalogEmpty" class="empty-state hidden">
+                <span>🔍</span>
+                <h3>Produk Tidak Ditemukan</h3>
+                <p>Coba kata pencarian lainnya.</p>
+            </div>
+
+        </section>
+
+
+        <!-- ================= PRODUCT DETAIL PAGE ================= -->
+
+        <section id="productPage" class="page">
+
+            <div class="page-heading">
+
+                <button class="back-button" onclick="goBack()">
+                    ←
+                </button>
+
+                <div>
+                    <span class="section-subtitle">DETAIL PRODUK</span>
+                    <h2>Informasi Produk</h2>
+                </div>
+
+            </div>
+
+            <div id="productDetailContent">
+                <!-- Detail produk otomatis -->
+            </div>
+
+                  </section>
+              <!-- ================= CHECKOUT PAGE ================= -->
+
+        <section id="checkoutPage" class="page">
+
+            <div class="page-heading">
+
+                <button class="back-button" onclick="goBack()">
+                    ←
+                </button>
+
+                <div>
+                    <span class="section-subtitle">PEMESANAN</span>
+                    <h2>Checkout</h2>
+                </div>
+
+            </div>
+
+            <div class="checkout-container">
+
+                <!-- PRODUCT SUMMARY -->
+                <div class="checkout-card">
+
+                    <h3>Detail Pesanan</h3>
+
+                    <div id="checkoutProduct">
+                        <!-- Produk terpilih -->
+                    </div>
+
+                </div>
+
+
+                <!-- CUSTOMER DATA -->
+                <div class="checkout-card">
+
+                    <h3>Data Akun Game</h3>
+
+                    <div id="checkoutAccountFields">
+
+                        <div class="form-group">
+                            <label for="customerGameId">User ID</label>
+                            <input
+                                type="text"
+                                id="customerGameId"
+                                placeholder="Masukkan User ID"
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="customerServerId">Server ID</label>
+                            <input
+                                type="text"
+                                id="customerServerId"
+                                placeholder="Masukkan Server ID (jika diperlukan)"
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="customerNickname">Nickname</label>
+                            <input
+                                type="text"
+                                id="customerNickname"
+                                placeholder="Nickname (opsional)"
+                            >
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- CUSTOMER CONTACT -->
+                <div class="checkout-card">
+
+                    <h3>Informasi Pembeli</h3>
+
+                    <div class="form-group">
+                        <label for="customerName">Nama</label>
+                        <input
+                            type="text"
+                            id="customerName"
+                            placeholder="Nama lengkap"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="customerEmail">Email</label>
+                        <input
+                            type="email"
+                            id="customerEmail"
+                            placeholder="Email aktif"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="customerPhone">Nomor WhatsApp</label>
+                        <input
+                            type="tel"
+                            id="customerPhone"
+                            placeholder="08xxxxxxxxxx"
+                        >
+                    </div>
+
+                </div>
+
+
+                <!-- DISCOUNT -->
+                <div class="checkout-card">
+
+                    <h3>Kode Diskon</h3>
+
+                    <div class="discount-input">
+
+                        <input
+                            type="text"
+                            id="discountCode"
+                            placeholder="Masukkan kode diskon"
+                        >
+
+                        <button
+                            type="button"
+                            onclick="applyDiscount()"
+                        >
+                            Gunakan
+                        </button>
+
+                    </div>
+
+                    <p id="discountMessage"></p>
+
+                </div>
+
+
+                <!-- PAYMENT -->
+                <div class="checkout-card">
+
+                    <h3>Metode Pembayaran</h3>
+
+                    <label class="payment-option">
+
+                        <input
+                            type="radio"
+                            name="paymentMethod"
+                            value="QRIS"
+                            checked
+                        >
+
+                        <span>QRIS</span>
+
+                        <span class="payment-description">
+                            Scan QR untuk membayar
+                        </span>
+
+                    </label>
+
+                </div>
+
+
+                <!-- TOTAL -->
+                <div class="checkout-card total-card">
+
+                    <h3>Ringkasan Pembayaran</h3>
+
+                    <div class="price-row">
+                        <span>Harga Produk</span>
+                        <strong id="checkoutSubtotal">Rp0</strong>
+                    </div>
+
+                    <div class="price-row">
+                        <span>Diskon</span>
+                        <strong id="checkoutDiscount">Rp0</strong>
+                    </div>
+
+                    <div class="price-row total-row">
+                        <span>Total Pembayaran</span>
+                        <strong id="checkoutTotal">Rp0</strong>
+                    </div>
+
+                    <button
+                        class="primary-button"
+                        id="createOrderButton"
+                        onclick="createOrder()"
+                    >
+                        Lanjut Pembayaran
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= HISTORY PAGE ================= -->
+
+        <section id="historyPage" class="page">
+
+            <div class="page-heading">
+
+                <div>
+                    <span class="section-subtitle">PESANAN KAMU</span>
+                    <h2>Riwayat Transaksi</h2>
+                </div>
+
+            </div>
+
+            <div class="history-filter">
+
+                <button
+                    class="filter-button active"
+                    onclick="filterHistory('all', this)"
+                >
+                    Semua
+                </button>
+
+                <button
+                    class="filter-button"
+                    onclick="filterHistory('WAITING', this)"
+                >
+                    Menunggu
+                </button>
+
+                <button
+                    class="filter-button"
+                    onclick="filterHistory('DONE', this)"
+                >
+                    Selesai
+                </button>
+
+            </div>
+
+            <div id="historyList" class="history-list">
+                <!-- Riwayat transaksi otomatis -->
+            </div>
+
+        </section>
+
+
+        <!-- ================= ACCOUNT PAGE ================= -->
+
+        <section id="accountPage" class="page">
+
+            <div class="page-heading">
+
+                <div>
+                    <span class="section-subtitle">PROFIL PELANGGAN</span>
+                    <h2>Akun Saya</h2>
+                </div>
+
+            </div>
+
+            <div class="account-profile">
+
+                <div class="account-avatar">
+                    👤
+                </div>
+
+                <div>
+                    <h3 id="accountDisplayName">Pengunjung</h3>
+                    <p id="accountDisplayEmail">
+                        Belum login
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="account-menu">
+
+                <button onclick="showAuthModal()">
+                    <span>🔐</span>
+                    Login / Daftar
+                    <span>›</span>
+                </button>
+
+                <button onclick="showPage('history')">
+                    <span>📋</span>
+                    Riwayat Transaksi
+                    <span>›</span>
+                </button>
+
+                <button onclick="showPage('settings')">
+                    <span>⚙️</span>
+                    Pengaturan
+                    <span>›</span>
+                </button>
+
+                <button onclick="showPage('discountInfo')">
+                    <span>🎟️</span>
+                    Info Kode Diskon
+                    <span>›</span>
+                </button>
+
+                <button onclick="showPage('privacy')">
+                    <span>🔒</span>
+                    Kebijakan Privasi
+                    <span>›</span>
+                </button>
+
+                <button onclick="showPage('about')">
+                    <span>ℹ️</span>
+                    Tentang DUGUL STORE
+                    <span>›</span>
+                </button>
+
+                <button onclick="openCustomerService()">
+                    <span>🎧</span>
+                    Customer Service
+                    <span>›</span>
+                </button>
+
+                <button
+                    id="logoutButton"
+                    onclick="logoutUser()"
+                >
+                    <span>🚪</span>
+                    Keluar
+                    <span>›</span>
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= SETTINGS PAGE ================= -->
+
+        <section id="settingsPage" class="page">
+
+            <div class="page-heading">
+                <button class="back-button" onclick="goBack()">←</button>
+                <h2>Pengaturan</h2>
+            </div>
+
+            <div class="settings-content">
+                <p>Pengaturan akun dan preferensi pelanggan.</p>
+                <button onclick="showAuthModal()">Kelola Akun</button>
+            </div>
+
+        </section>
+
+
+        <!-- ================= DISCOUNT INFO PAGE ================= -->
+
+        <section id="discountInfoPage" class="page">
+
+            <div class="page-heading">
+                <button class="back-button" onclick="goBack()">←</button>
+                <h2>Info Kode Diskon</h2>
+            </div>
+
+            <div class="info-card">
+                <h3>Promo DUGUL STORE</h3>
+                <p>Gunakan kode diskon yang tersedia saat checkout.</p>
+                <div id="publicDiscountList"></div>
+            </div>
+
+        </section>
+
+
+        <!-- ================= PRIVACY PAGE ================= -->
+
+        <section id="privacyPage" class="page">
+
+            <div class="page-heading">
+                <button class="back-button" onclick="goBack()">←</button>
+                <h2>Kebijakan Privasi</h2>
+            </div>
+
+            <div class="info-card">
+                <h3>Perlindungan Data</h3>
+                <p>
+                    DUGUL STORE menggunakan informasi pelanggan
+                    untuk memproses pesanan dan menyediakan layanan.
+                    Informasi pelanggan tidak boleh dibagikan
+                    sembarangan.
+                </p>
+            </div>
+
+        </section>
+
+
+        <!-- ================= ABOUT PAGE ================= -->
+
+        <section id="aboutPage" class="page">
+
+            <div class="page-heading">
+                <button class="back-button" onclick="goBack()">←</button>
+                <h2>Tentang DUGUL STORE</h2>
+            </div>
+
+            <div class="about-content">
+                <img src="assets/logo/logo.jpg" alt="DUGUL STORE">
+                <h3>DUGUL STORE</h3>
+                <p>Top Up Game & Entertainment</p>
+            </div>
+
+        </section>
+
+
+        <!-- ================= HELP PAGE ================= -->
+
+        <section id="helpPage" class="page">
+
+            <div class="page-heading">
+                <button class="back-button" onclick="goBack()">←</button>
+                <h2>Pusat Bantuan</h2>
+            </div>
+
+            <div class="info-card">
+                <h3>Butuh Bantuan?</h3>
+                <p>Hubungi customer service DUGUL STORE melalui WhatsApp.</p>
+
+                <button
+                    class="primary-button"
+                    onclick="openCustomerService()"
+                >
+                    Hubungi Customer Service
+                </button>
+            </div>
+
+        </section>
+
+                  </main>
+      <!-- ================= BOTTOM NAVIGATION ================= -->
+
+    <nav class="bottom-navigation" id="bottomNavigation">
+
+        <button
+            class="nav-item active"
+            data-page="home"
+            onclick="showPage('home')"
+        >
+            <span>⌂</span>
+            <small>Beranda</small>
+        </button>
+
+        <button
+            class="nav-item"
+            data-page="catalog"
+            onclick="showPage('catalog')"
+        >
+            <span>🎮</span>
+            <small>Game</small>
+        </button>
+
+        <button
+            class="nav-item"
+            data-page="history"
+            onclick="showPage('history')"
+        >
+            <span>📋</span>
+            <small>Riwayat</small>
+        </button>
+
+        <button
+            class="nav-item"
+            data-page="account"
+            onclick="showPage('account')"
+        >
+            <span>👤</span>
+            <small>Akun</small>
+        </button>
+
+    </nav>
+
+
+    <!-- ================= FLOATING CUSTOMER SERVICE ================= -->
+
+    <div
+        class="floating-cs"
+        id="floatingCS"
+        title="Customer Service"
+        onclick="openCustomerService()"
+    >
+
+        <img
+            src="assets/logo/logo.jpg"
+            alt="Customer Service"
+        >
+
+        <span class="cs-indicator"></span>
+
+    </div>
+
+
+    <!-- ================= QRIS PAYMENT MODAL ================= -->
+
+    <div class="modal-overlay" id="paymentModal">
+
+        <div class="modal-box payment-modal">
+
+            <button
+                class="modal-close"
+                onclick="closePaymentModal()"
+            >
+                ✕
+            </button>
+
+            <h2>Pembayaran QRIS</h2>
+
+            <p>Silakan scan kode QR berikut.</p>
+
+            <div class="qris-container">
+
+                <img
+                    src="assets/payment/qr.png"
+                    alt="QRIS DUGUL STORE"
+                    id="qrisImage"
+                >
+
+            </div>
+
+            <div class="payment-order-info">
+
+                <p>Nomor Pesanan</p>
+                <strong id="paymentOrderId">-</strong>
+
+                <p>Total Pembayaran</p>
+                <strong id="paymentAmount">Rp0</strong>
+
+            </div>
+
+            <div class="payment-status">
+                <span class="status-dot"></span>
+                Menunggu Pembayaran
+            </div>
+
+            <button
+                class="primary-button"
+                onclick="confirmPaymentWhatsApp()"
+            >
+                Konfirmasi Pembayaran via WhatsApp
+            </button>
+
+            <p class="modal-note">
+                Pesanan akan diproses setelah pembayaran
+                diperiksa dan disetujui admin.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= AUTH MODAL ================= -->
+
+    <div class="modal-overlay" id="authModal">
+
+        <div class="modal-box">
+
+            <button
+                class="modal-close"
+                onclick="closeAuthModal()"
+            >
+                ✕
+            </button>
+
+            <h2 id="authTitle">Login Akun</h2>
+
+            <p id="authDescription">
+                Login untuk mengakses akun kamu.
+            </p>
+
+            <form id="authForm">
+
+                <div
+                    class="form-group"
+                    id="registerNameGroup"
+                    hidden
+                >
+                    <label>Nama</label>
+                    <input
+                        type="text"
+                        id="authName"
+                        placeholder="Nama lengkap"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label>Email</label>
+                    <input
+                        type="email"
+                        id="authEmail"
+                        required
+                        placeholder="Email kamu"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label>Password</label>
+                    <input
+                        type="password"
+                        id="authPassword"
+                        required
+                        minlength="6"
+                        placeholder="Minimal 6 karakter"
+                    >
+                </div>
+
+                <button
+                    type="submit"
+                    class="primary-button"
+                    id="authSubmitButton"
+                >
+                    Login
+                </button>
+
+            </form>
+
+            <button
+                class="auth-switch"
+                id="authSwitchButton"
+                onclick="toggleAuthMode()"
+            >
+                Belum punya akun? Daftar
+            </button>
+
+            <p id="authMessage"></p>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= TOAST NOTIFICATION ================= -->
+
+    <div id="toastContainer" class="toast-container"></div>
+
+
+    <!-- ================= JAVASCRIPT ================= -->
+
+    <script src="data.js"></script>
+    <script src="supabase.js"></script>
+    <script src="script.js"></script>
+
+</div>
+
+</body>
+</html>
