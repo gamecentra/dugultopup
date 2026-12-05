@@ -1,1 +1,59 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin | DUGUL STORE</title>
+  <link rel="stylesheet" href="admin.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <header class="admin-header">
+    <b>DUGUL STORE <span>ADMIN PANEL</span></b>
+    <button onclick="adminLogout()">Logout</button>
+  </header>
 
+  <main class="admin-container">
+    <section id="adminLogin" class="admin-panel">
+      <h2>Login Admin</h2>
+      <input id="adminEmail" type="email" placeholder="Email admin">
+      <input id="adminPassword" type="password" placeholder="Password">
+      <button onclick="adminLogin()">LOGIN</button>
+      <p id="adminMessage"></p>
+    </section>
+
+    <section id="adminDashboard" hidden>
+      <h1>Dashboard</h1>
+      <div class="stats-grid">
+        <div class="stat"><small>Total pesanan</small><b id="statOrders">0</b></div>
+        <div class="stat"><small>Menunggu pembayaran</small><b id="statWaiting">0</b></div>
+        <div class="stat"><small>Menunggu verifikasi</small><b id="statVerify">0</b></div>
+        <div class="stat"><small>Selesai</small><b id="statDone">0</b></div>
+      </div>
+
+      <div class="admin-panel">
+        <h2>Daftar Pesanan</h2>
+        <button onclick="loadAdminOrders()">MUAT ULANG</button>
+        <div class="table-scroll">
+          <table>
+            <thead><tr>
+              <th>Nomor</th><th>Pelanggan</th><th>Produk</th>
+              <th>Total</th><th>Status</th><th>Aksi</th>
+            </tr></thead>
+            <tbody id="adminOrders"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="admin-panel">
+        <h2>Pengaturan Kode Diskon</h2>
+        <p>Pengaturan kode diskon dikelola melalui tabel discount_codes di Supabase.</p>
+        <p>Jangan mengubah kode flash sale dari browser pelanggan.</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="supabase.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
